@@ -188,3 +188,6 @@
 	* Updated some methods.
 	* Added Fisherman and Fisherwoman emotes.
 	* Fisherman now prefers to emote the Fishing Rod and Cooked Fish emote.
+
+0.2.8 - Update 34 (May 1, 2024)
+	* Upgraded to .NET 8

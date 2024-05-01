@@ -224,8 +224,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 						|| (bool)calamity1Bait.Call("GetInZone", Main.LocalPlayer, "sulphursea")));
 
 				NPCHelper.SafelySetCrossModItem(calamity1Bait, "BloodwormItem", shop,
-					new Condition("Mods.FishermanNPC.Conditions.Calamity.DownedOldDuke",
-					() => (bool)calamity1Bait.Call("GetBossDowned", "oldduke")));
+					ShopConditions.ModCall(calamity1Bait, "Calamity.DownedOldDuke", "GetBossDowned", "oldduke"));
 			}
 			shop.Add(new Item(ItemID.CanOfWorms) { shopCustomPrice = 50000 });
 			shop.Add(new Item(ModContent.ItemType<BaitBox>()) { shopCustomPrice = 50000 }, ShopConditions.SellModdedItems);
@@ -280,18 +279,16 @@ namespace FishermanNPC.NPCs.TownNPCs
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "ProcyonidPrawn", shop, astral, Condition.Hardmode);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "TwinklingPollox", shop, astral, Condition.Hardmode);
 
-				Condition crags = new("Mods.FishermanNPC.Conditions.Calamity.InCrag",
-					() => (bool)calamity2Fish.Call("GetInZone", Main.LocalPlayer, "crags"));
+				Condition crags = ShopConditions.ModCall(calamity2Fish, "Calamity.InCrag", "GetInZone", Main.LocalPlayer, "crags");
 
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Bloodfin", shop, crags,
-					new Condition("Mods.FishermanNPC.Conditions.Calamity.DownedProvidence", () => (bool)calamity2Fish.Call("GetBossDowned", "providence")));
+					ShopConditions.ModCall(calamity2Fish, "Calamity.DownedProvidence", "GetBossDowned", "providence"));
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "ChaoticFish", shop, crags, Condition.Hardmode);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "CoastalDemonfish", shop, crags);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "CragBullhead", shop, crags);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Shadowfish", shop, crags);
 
-				Condition sunkensea = new("Mods.FishermanNPC.Conditions.Calamity.InSunkenSea",
-					() => (bool)calamity2Fish.Call("GetInZone", Main.LocalPlayer, "sunkensea"));
+				Condition sunkensea = ShopConditions.ModCall(calamity2Fish, "Calamity.InSunkenSea", "GetInZone", Main.LocalPlayer, "sunkensea");
 
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "PrismaticGuppy", shop, sunkensea);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "SunkenSailfish", shop, sunkensea);
@@ -348,7 +345,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 			shop.Add(new Item(ItemID.MechanicsRod) { shopCustomPrice = 300000 }, Condition.DownedSkeletron);
 			shop.Add(new Item(ItemID.SittingDucksFishingRod) { shopCustomPrice = 400000 },
 					Condition.DownedSkeletron,
-					new Condition(ShopConditions.CountTownNPCsS(9), ShopConditions.CountTownNPCsFb(9)));
+					ShopConditions.CountTownNPCs(9));
 			shop.Add(new Item(ItemID.HotlineFishingHook) { shopCustomPrice = 450000 }, Condition.Hardmode);
 			shop.Add(new Item(ItemID.GoldenFishingRod) { shopCustomPrice = 500000 }, Condition.AnglerQuestsFinishedOver(30));
 

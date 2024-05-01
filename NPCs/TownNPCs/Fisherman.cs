@@ -150,6 +150,10 @@ namespace FishermanNPC.NPCs.TownNPCs
 				"Catherine", "Connie", "Elizabeth", "Vicky", "Wilma", "Cindy", "Rosalind", "Michelle", "Colleen", "Elsie", "Josephine", "Sharlene", "Rose", "Carolyn", "Nancy", "Lana", "Jody", "Claire", "Christine", "Deborah"
 			};
 
+			// NPC.getNewNPCName(); // Crashes the game 
+
+			// Main.NewText(NPC.townNpcVariationIndex);
+
 			return NPC.townNpcVariationIndex switch
 			{
 				0 => maleNames,
@@ -158,8 +162,27 @@ namespace FishermanNPC.NPCs.TownNPCs
 			};
 		}
 
+		public override bool PreAI()
+		{
+			/*if (NPC.shimmerTransparency <= 0.89f && NPC.shimmerTransparency >= 0.785f)
+			{
+				TownNPCProfiles.Instance.GetProfile(NPC, out var profile);
+				NPC.GivenName = profile.GetNameForVariant(NPC);
+				//NPC.getNewNPCName();
+				Main.NewText(NPC.shimmerTransparency);
+			}*/
+			return base.PreAI();
+		}
+
+		public override void PostAI()
+		{
+			base.PostAI();
+		}
+
 		public override string GetChat()
 		{
+			//Main.NewText(NPC.townNpcVariationIndex);
+
 			string path = NPCHelper.DialogPath(Name);
 			WeightedRandom<string> chat = new ();
 

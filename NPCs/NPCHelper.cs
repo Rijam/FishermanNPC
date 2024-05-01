@@ -305,8 +305,9 @@ namespace FishermanNPC.NPCs
 		public static Condition InJungleOrHardmode = new("Mods.FishermanNPC.Conditions.InJungleOrHardmode", () => Main.LocalPlayer.ZoneJungle || Main.hardMode);
 		public static Condition InUnderworldOrHardmode = new("Mods.FishermanNPC.Conditions.InUnderworldOrHardmode", () => Main.LocalPlayer.ZoneUnderworldHeight || Main.hardMode);
 
-		public static string CountTownNPCsS(int number) => Language.GetTextValue("Mods.FishermanNPC.Conditions.CountTownNPCsS", number);
-		public static Func<bool> CountTownNPCsFb(int number) => () => NPCHelper.CountTownNPCs() >= number;
+		public static Condition CountTownNPCs(int number) => new(Language.GetTextValue("Mods.FishermanNPC.Conditions.CountTownNPCsS", number), () => NPCHelper.CountTownNPCs() >= number);
+
+		public static Condition ModCall(Mod passedMod, string truncatedLocalizationPath, params object[] args) => new($"Mods.FishermanNPC.Conditions.{truncatedLocalizationPath}", () => (bool)passedMod.Call(args));
 
 #pragma warning restore CA2211 // Non-constant fields should not be visible
 	}
