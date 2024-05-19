@@ -5,5 +5,5 @@ Includes configuration options to disable certain items in the Fisherman's shop 
 See a complete shop list and other information on this mod's wiki page!
 https://terrariamods.wiki.gg/wiki/Fisherman_NPC
 
-Mod version: v0.2.8
-	- Upgraded to .NET 8
+Mod version: v0.2.9
+	- Fixed cross mod issue with Calamity

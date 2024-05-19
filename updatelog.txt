@@ -191,3 +191,6 @@
 
 0.2.8 - Update 34 (May 1, 2024)
 	* Upgraded to .NET 8
+
+0.2.9 - Update 35 (May 18, 2024)
+	* Fixed cross mod issue with Calamity

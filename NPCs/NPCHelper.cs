@@ -307,7 +307,22 @@ namespace FishermanNPC.NPCs
 
 		public static Condition CountTownNPCs(int number) => new(Language.GetTextValue("Mods.FishermanNPC.Conditions.CountTownNPCsS", number), () => NPCHelper.CountTownNPCs() >= number);
 
-		public static Condition ModCall(Mod passedMod, string truncatedLocalizationPath, params object[] args) => new($"Mods.FishermanNPC.Conditions.{truncatedLocalizationPath}", () => (bool)passedMod.Call(args));
+		/// <summary> Don't pass instanced objects for args</summary>
+		public static Condition ModCall(Mod passedMod, string truncatedLocalizationPath, params object[] args)
+		{
+			object call;
+			try
+			{
+				call = passedMod.Call(args);
+			}
+			catch
+			{
+				ModContent.GetInstance<FishermanNPC>().Logger.Warn($"Call for {truncatedLocalizationPath} was null!");
+				return new("Mods.FishermanNPC.Conditions.CrossModError", () => false);
+			}
+			
+			return new($"Mods.FishermanNPC.Conditions.{truncatedLocalizationPath}", () => (bool)call);
+		}
 
 #pragma warning restore CA2211 // Non-constant fields should not be visible
 	}

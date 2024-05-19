@@ -279,16 +279,18 @@ namespace FishermanNPC.NPCs.TownNPCs
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "ProcyonidPrawn", shop, astral, Condition.Hardmode);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "TwinklingPollox", shop, astral, Condition.Hardmode);
 
-				Condition crags = ShopConditions.ModCall(calamity2Fish, "Calamity.InCrag", "GetInZone", Main.LocalPlayer, "crags");
+				// Condition crags = ShopConditions.ModCall(calamity2Fish, "Calamity.InCrag", "GetInZone", Main.LocalPlayer, "crags"); // OOB error on the player
+				Condition crags = new("Mods.FishermanNPC.Conditions.Calamity.InCrag", () => (bool)calamity2Fish.Call("GetInZone", Main.LocalPlayer, "crags"));
 
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Bloodfin", shop, crags,
 					ShopConditions.ModCall(calamity2Fish, "Calamity.DownedProvidence", "GetBossDowned", "providence"));
-				NPCHelper.SafelySetCrossModItem(calamity2Fish, "ChaoticFish", shop, crags, Condition.Hardmode);
+				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Havocfish", shop, crags, Condition.Hardmode);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "CoastalDemonfish", shop, crags);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "CragBullhead", shop, crags);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Shadowfish", shop, crags);
 
-				Condition sunkensea = ShopConditions.ModCall(calamity2Fish, "Calamity.InSunkenSea", "GetInZone", Main.LocalPlayer, "sunkensea");
+				// Condition sunkensea = ShopConditions.ModCall(calamity2Fish, "Calamity.InSunkenSea", "GetInZone", Main.LocalPlayer, "sunkensea");
+				Condition sunkensea = new("Mods.FishermanNPC.Conditions.Calamity.InSunkenSea", () => (bool)calamity2Fish.Call("GetInZone", Main.LocalPlayer, "sunkensea"));
 
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "PrismaticGuppy", shop, sunkensea);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "SunkenSailfish", shop, sunkensea);
@@ -308,7 +310,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "GlimmeringGemfish", shop, Condition.InRockLayerHeight);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "StuffedFish", shop, Condition.InOverworldHeight);
-				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Xerocodile", shop, 1f, 2f, Condition.InOverworldHeight, Condition.BloodMoon);
+				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Gorecodile", shop, 1f, 2f, Condition.InOverworldHeight, Condition.BloodMoon);
 			}
 
 			if (ModLoader.TryGetMod("ThoriumMod", out Mod thorium2Fish) && ThoriumMod)

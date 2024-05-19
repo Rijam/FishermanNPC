@@ -169,6 +169,7 @@ Mods: {
 
 			Thorium.DownedForgottenOne: After defeating Forgotten One
 			ThoriumMod.DownedForgottenOne: Mods.FishermanNPC.Conditions.ThoriumMod.DownedForgottenOne
+			CrossModError: There was an error with this cross mod item!
 		}
 
 		NPCs: {
