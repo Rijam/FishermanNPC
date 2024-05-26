@@ -3,7 +3,6 @@ using FishermanNPC.Items.Fishing;
 using FishermanNPC.Items.Placeable;
 using System;
 using System.Collections.Generic;
-using System.Reflection.Emit;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -17,13 +16,14 @@ namespace FishermanNPC.NPCs.TownNPCs
 		public const string shop3Rods = "Rods";
 		public const string shop4Extra = "Extra";
 
-		// int (key) is the item type
-		// int is the price
-		// List<Condition> is the conditions
-		private static Dictionary<int, Tuple<int, List<Condition>>> customBaitShop = new() { };
-		private static Dictionary<int, Tuple<int, List<Condition>>> customFishShop = new() { };
-		private static Dictionary<int, Tuple<int, List<Condition>>> customRodsShop = new() { };
-		private static Dictionary<int, Tuple<int, List<Condition>>> customExtraShop = new() { };
+		// ShopItem contains:
+		//	int ItemType
+		//	int Price
+		//	List<Condition> Condition
+		private static List<ShopItem> customBaitShop = new() { };
+		private static List<ShopItem> customFishShop = new() { };
+		private static List<ShopItem> customRodsShop = new() { };
+		private static List<ShopItem> customExtraShop = new() { };
 
 		public static void UnloadShops()
 		{
@@ -43,19 +43,19 @@ namespace FishermanNPC.NPCs.TownNPCs
 		{
 			if (shop == shop1Bait)
 			{
-				customBaitShop.Add(item, new Tuple<int, List<Condition>>(price, condition));
+				customBaitShop.Add(new ShopItem(item, price, condition));
 			}
 			if (shop == shop2Fish)
 			{
-				customFishShop.Add(item, new Tuple<int, List<Condition>>(price, condition));
+				customFishShop.Add(new ShopItem(item, price, condition));
 			}
 			if (shop == shop3Rods)
 			{
-				customRodsShop.Add(item, new Tuple<int, List<Condition>>(price, condition));
+				customRodsShop.Add(new ShopItem(item, price, condition));
 			}
 			if (shop == shop4Extra)
 			{
-				customExtraShop.Add(item, new Tuple<int, List<Condition>>(price, condition));
+				customExtraShop.Add(new ShopItem(item, price, condition));
 			}
 		}
 
@@ -224,16 +224,16 @@ namespace FishermanNPC.NPCs.TownNPCs
 						|| (bool)calamity1Bait.Call("GetInZone", Main.LocalPlayer, "sulphursea")));
 
 				NPCHelper.SafelySetCrossModItem(calamity1Bait, "BloodwormItem", shop,
-					ShopConditions.ModCall(calamity1Bait, "Calamity.DownedOldDuke", "GetBossDowned", "oldduke"));
+					new Condition("Mods.FishermanNPC.Conditions.Calamity.DownedOldDuke", () => (bool)calamity1Bait.Call("GetBossDowned", "oldduke")));
 			}
 			shop.Add(new Item(ItemID.CanOfWorms) { shopCustomPrice = 50000 });
 			shop.Add(new Item(ModContent.ItemType<BaitBox>()) { shopCustomPrice = 50000 }, ShopConditions.SellModdedItems);
 
 			if (customBaitShop.Count > 0)
 			{
-				foreach (KeyValuePair<int, Tuple<int, List<Condition>>> set in customBaitShop)
+				foreach (ShopItem set in customBaitShop)
 				{
-					shop.Add(new Item(set.Key) { shopCustomPrice = set.Value.Item1 }, set.Value.Item2.ToArray());
+					shop.Add(new Item(set.ItemType) { shopCustomPrice = set.Price }, set.Condition.ToArray());
 				}
 			}
 		}
@@ -279,17 +279,15 @@ namespace FishermanNPC.NPCs.TownNPCs
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "ProcyonidPrawn", shop, astral, Condition.Hardmode);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "TwinklingPollox", shop, astral, Condition.Hardmode);
 
-				// Condition crags = ShopConditions.ModCall(calamity2Fish, "Calamity.InCrag", "GetInZone", Main.LocalPlayer, "crags"); // OOB error on the player
 				Condition crags = new("Mods.FishermanNPC.Conditions.Calamity.InCrag", () => (bool)calamity2Fish.Call("GetInZone", Main.LocalPlayer, "crags"));
 
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Bloodfin", shop, crags,
-					ShopConditions.ModCall(calamity2Fish, "Calamity.DownedProvidence", "GetBossDowned", "providence"));
+					new Condition("Mods.FishermanNPC.Conditions.Calamity.DownedProvidence", () => (bool)calamity2Fish.Call("GetBossDowned", "providence")));
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Havocfish", shop, crags, Condition.Hardmode);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "CoastalDemonfish", shop, crags);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "CragBullhead", shop, crags);
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "Shadowfish", shop, crags);
 
-				// Condition sunkensea = ShopConditions.ModCall(calamity2Fish, "Calamity.InSunkenSea", "GetInZone", Main.LocalPlayer, "sunkensea");
 				Condition sunkensea = new("Mods.FishermanNPC.Conditions.Calamity.InSunkenSea", () => (bool)calamity2Fish.Call("GetInZone", Main.LocalPlayer, "sunkensea"));
 
 				NPCHelper.SafelySetCrossModItem(calamity2Fish, "PrismaticGuppy", shop, sunkensea);
@@ -321,9 +319,9 @@ namespace FishermanNPC.NPCs.TownNPCs
 
 			if (customFishShop.Count > 0)
 			{
-				foreach (KeyValuePair<int, Tuple<int, List<Condition>>> set in customFishShop)
+				foreach (ShopItem set in customFishShop)
 				{
-					shop.Add(new Item(set.Key) { shopCustomPrice = set.Value.Item1 }, set.Value.Item2.ToArray());
+					shop.Add(new Item(set.ItemType) { shopCustomPrice = set.Price }, set.Condition.ToArray());
 				}
 			}
 		}
@@ -393,9 +391,9 @@ namespace FishermanNPC.NPCs.TownNPCs
 
 			if (customRodsShop.Count > 0)
 			{
-				foreach (KeyValuePair<int, Tuple<int, List<Condition>>> set in customRodsShop)
+				foreach (ShopItem set in customRodsShop)
 				{
-					shop.Add(new Item(set.Key) { shopCustomPrice = set.Value.Item1 }, set.Value.Item2.ToArray());
+					shop.Add(new Item(set.ItemType) { shopCustomPrice = set.Price }, set.Condition.ToArray());
 				}
 			}
 		}
@@ -466,9 +464,9 @@ namespace FishermanNPC.NPCs.TownNPCs
 
 			if (customExtraShop.Count > 0)
 			{
-				foreach (KeyValuePair<int, Tuple<int, List<Condition>>> set in customExtraShop)
+				foreach (ShopItem set in customExtraShop)
 				{
-					shop.Add(new Item(set.Key) { shopCustomPrice = set.Value.Item1 }, set.Value.Item2.ToArray());
+					shop.Add(new Item(set.ItemType) { shopCustomPrice = set.Price }, set.Condition.ToArray());
 				}
 			}
 		}

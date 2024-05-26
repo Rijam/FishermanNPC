@@ -307,6 +307,7 @@ namespace FishermanNPC.NPCs
 
 		public static Condition CountTownNPCs(int number) => new(Language.GetTextValue("Mods.FishermanNPC.Conditions.CountTownNPCsS", number), () => NPCHelper.CountTownNPCs() >= number);
 
+		[Obsolete] // Doesn't work as I hoped.
 		/// <summary> Don't pass instanced objects for args</summary>
 		public static Condition ModCall(Mod passedMod, string truncatedLocalizationPath, params object[] args)
 		{
