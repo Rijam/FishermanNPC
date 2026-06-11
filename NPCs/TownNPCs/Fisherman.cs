@@ -1,26 +1,27 @@
 using FishermanNPC.Projectiles;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using System;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent;
+using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Personalities;
+using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
-using Terraria.GameContent.Bestiary;
-using Terraria.GameContent.Personalities;
-using System.Collections.Generic;
-using Terraria.GameContent;
-using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework;
-using Terraria.DataStructures;
-using Terraria.GameContent.UI;
 
 namespace FishermanNPC.NPCs.TownNPCs
 {
 	[AutoloadHead]
 	public class Fisherman : ModNPC
 	{
-		private static int ShimmerHeadIndex;
-		private static Profiles.StackedNPCProfile NPCProfile;
+		internal static int ShimmerHeadIndex;
+		internal static Profiles.StackedNPCProfile NPCProfile;
 
 		public override void Load()
 		{
@@ -59,7 +60,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 				.SetNPCAffection(NPCID.Mechanic, AffectionLevel.Like)
 				.SetNPCAffection(NPCID.Pirate, AffectionLevel.Dislike)
 				.SetNPCAffection(NPCID.Nurse, AffectionLevel.Dislike)
-				//Princess is automatically set
+			//Princess is automatically set
 			; // < Mind the semicolon!
 
 			NPCProfile = new Profiles.StackedNPCProfile(
@@ -69,6 +70,15 @@ namespace FishermanNPC.NPCs.TownNPCs
 
 			// Specify the debuffs it is immune to
 			NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.Confused] = true;
+
+			// Here we define which portrait to use for the Town NPC when the portrait style setting is set to detailed.
+			NPCID.Sets.NPCPortraits.Add(Type, NPCID.Sets.PrioritizedPortrait()
+				.With(() => NPCID.Sets.ShimmeredPortraitCondition() && NPCHelper.PartyPortraitCondition(), NPCID.Sets.BasicPortrait($"{Texture}_Shimmer_Portrait_Alt"))
+				.With(NPCID.Sets.ShimmeredPortraitCondition, NPCID.Sets.BasicPortrait($"{Texture}_Shimmer_Portrait")) // This is the portrait to use while the Town NPC is shimmered.
+				.With(NPCHelper.PartyPortraitCondition, NPCID.Sets.BasicPortrait($"{Texture}_Portrait_Alt"))
+				.Default(NPCID.Sets.BasicPortrait($"{Texture}_Portrait"))); // Default portrait to use (not shimmered).
+			NPCID.Sets.NPCPortraitsCloseUpOffsets.Add(Type, new Vector2(-3f, 0f)); // Here we can change the offsets of Town NPC when the portrait style setting is set to profile.
+			//NPCID.Sets.NPCPortraitsFullBodyRetroOffsets.Add(Type, new Vector2(0f, 0f)); // Here we can change the offsets of Town NPC when the portrait style setting is set to retro.
 		}
 
 		public override void SetDefaults()
@@ -77,7 +87,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 			NPC.friendly = true;
 			NPC.width = 18;
 			NPC.height = 40;
-			NPC.aiStyle = 7;
+			NPC.aiStyle = NPCAIStyleID.Passive;
 			NPC.damage = 10;
 			NPC.defense = 15;
 			NPC.lifeMax = 250;
@@ -91,12 +101,16 @@ namespace FishermanNPC.NPCs.TownNPCs
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
 		{
-			bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-			{
+			bestiaryEntry.Info.AddRange(
+			[
 				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Ocean,
 				new FlavorTextBestiaryInfoElement(NPCHelper.BestiaryPath(Name)),
-				new FlavorTextBestiaryInfoElement(NPCHelper.LoveText(Name) + NPCHelper.LikeText(Name) + NPCHelper.DislikeText(Name) + NPCHelper.HateText(Name))
-			});
+				// new FlavorTextBestiaryInfoElement(NPCHelper.LoveText(Name) + NPCHelper.LikeText(Name) + NPCHelper.DislikeText(Name) + NPCHelper.HateText(Name))
+			]);
+			if (NPCHelper.ShouldAddHappinessInfoBox())
+			{
+				bestiaryEntry.Info.Add(new FlavorTextBestiaryInfoElement(NPCHelper.LoveText(Name) + NPCHelper.LikeText(Name) + NPCHelper.DislikeText(Name) + NPCHelper.HateText(Name)));
+			}
 		}
 
 		public override void HitEffect(NPC.HitInfo hitInfo)
@@ -139,44 +153,46 @@ namespace FishermanNPC.NPCs.TownNPCs
 			return NPCProfile;
 		}
 
+		public static readonly List<string> FishermanMaleNames =
+		[
+			"Willy", "Mark", "Charles", "Richard", "Michael", "Davis", "Ray", "Max", "Sherman", "Ike", "Pete", "Hermann", "Colin", "Paul", "Nathaniel", "Malcolm", "Keith", "Jarrell", "Isaac", "Spencer"
+		];
+		public static readonly List<string> FishermanFemaleNames =
+		[
+			"Catherine", "Connie", "Elizabeth", "Vicky", "Wilma", "Cindy", "Rosalind", "Michelle", "Colleen", "Elsie", "Josephine", "Sharlene", "Rose", "Carolyn", "Nancy", "Lana", "Jody", "Claire", "Christine", "Deborah"
+		];
+
 		public override List<string> SetNPCNameList()
 		{
-			List<string> maleNames =  new()
-			{
-				"Willy", "Mark", "Charles", "Richard", "Michael", "Davis", "Ray", "Max", "Sherman", "Ike", "Pete", "Hermann", "Colin", "Paul", "Nathaniel", "Malcolm", "Keith", "Jarrell", "Isaac", "Spencer"
-			};
-			List<string> femaleNames = new()
-			{
-				"Catherine", "Connie", "Elizabeth", "Vicky", "Wilma", "Cindy", "Rosalind", "Michelle", "Colleen", "Elsie", "Josephine", "Sharlene", "Rose", "Carolyn", "Nancy", "Lana", "Jody", "Claire", "Christine", "Deborah"
-			};
-
-			// NPC.getNewNPCName(); // Crashes the game 
-
-			// Main.NewText(NPC.townNpcVariationIndex);
-
 			return NPC.townNpcVariationIndex switch
 			{
-				0 => maleNames,
-				1 => femaleNames, // Shimmered. Doesn't seem to work because NPC.townNpcVariationIndex isn't set when choosing a name?
-				_ => maleNames
+				0 => FishermanMaleNames,
+				1 => FishermanFemaleNames, // Shimmered. Doesn't seem to work because NPC.townNpcVariationIndex isn't set when choosing a name?
+				_ => FishermanMaleNames
 			};
 		}
 
-		public override bool PreAI()
-		{
-			/*if (NPC.shimmerTransparency <= 0.89f && NPC.shimmerTransparency >= 0.785f)
-			{
-				TownNPCProfiles.Instance.GetProfile(NPC, out var profile);
-				NPC.GivenName = profile.GetNameForVariant(NPC);
-				//NPC.getNewNPCName();
-				Main.NewText(NPC.shimmerTransparency);
-			}*/
-			return base.PreAI();
-		}
+		/// <summary>
+		/// Keep track of the old townNpcVariationIndex for changing the name when shimmered.
+		/// </summary>
+		internal int oldTownNpcVariationIndex = 0;
 
 		public override void PostAI()
 		{
 			base.PostAI();
+
+			// If the townNpcVariationIndex doesn't match the old one (aka it changed when shimmered), change the name of the NPC.
+			if (NPC.townNpcVariationIndex != oldTownNpcVariationIndex)
+			{
+				NPC.GivenName = NPC.townNpcVariationIndex switch
+				{
+					0 => FishermanMaleNames[WorldGen.genRand.Next(FishermanMaleNames.Count)],
+					1 => FishermanFemaleNames[WorldGen.genRand.Next(FishermanFemaleNames.Count)],
+					_ => FishermanMaleNames[WorldGen.genRand.Next(FishermanMaleNames.Count)]
+				};
+				NetMessage.TrySendData(56, -1, -1, null, NPC.whoAmI); // Sync GivenName and townNpcVariationIndex.
+			}
+			oldTownNpcVariationIndex = NPC.townNpcVariationIndex; // Set the old one to the current value.
 		}
 
 		public override string GetChat()
@@ -184,7 +200,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 			//Main.NewText(NPC.townNpcVariationIndex);
 
 			string path = NPCHelper.DialogPath(Name);
-			WeightedRandom<string> chat = new ();
+			WeightedRandom<string> chat = new();
 
 			bool townNPCsCrossModSupport = ModContent.GetInstance<FishermanNPCConfigServer>().TownNPCsCrossModSupport;
 			int fisherman = NPC.FindFirstNPC(ModContent.NPCType<Fisherman>());
@@ -270,7 +286,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 				chat.Add(Language.GetTextValue(path + "SellNothing"), 20.0);
 				//A mysterious force told me not to sell anything. They said to check the "config", whatever that is.
 			}
-			
+
 			int angler = NPC.FindFirstNPC(NPCID.Angler);
 			if (angler >= 0)
 			{
@@ -485,37 +501,45 @@ namespace FishermanNPC.NPCs.TownNPCs
 			return chat;
 		}
 
-		public override void SetChatButtons(ref string button, ref string button2)
+		public override void RegisterChatButtons(NPCInteractionList interactions)
 		{
-			button = NPCHelper.StatusShopCycle() switch
-			{
-				0 => Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.NoShop"), //Shops are disabled!
-				1 => Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop1"), //shop1 Bait
-				2 => Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop2"), //shop2 Fish
-				3 => Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop3"), //shop3 Rods
-				4 => Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop4"), //shop4 Extra
-				_ => Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop1"), //shop1 Bait
-			};
-			button2 = Language.GetTextValue("Mods." + Mod.Name + ".UI." + Name + ".CycleShop"); // Cycle Shop
+			interactions.InsertBefore(new BaitShop(FishermanShops.shop1Bait, Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop1")), NPCInteractionDatabase.CloseButton);
+			interactions.InsertBefore(new FishShop(FishermanShops.shop2Fish, Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop2")), NPCInteractionDatabase.CloseButton);
+			interactions.InsertBefore(new FishingRodsShop(FishermanShops.shop3Rods, Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop3")), NPCInteractionDatabase.CloseButton);
+			interactions.InsertBefore(new ExtraItemsShop(FishermanShops.shop4Extra, Language.GetTextValue($"Mods.{Mod.Name}.UI.{Name}.Shop4")), NPCInteractionDatabase.CloseButton);
+			interactions.Prepend(new NoShopEnabled());
 		}
 
-		public override void OnChatButtonClicked(bool firstButton, ref string shop)
+		public class BaitShop(string shopName, string customTextKey) : NPCInteractions.Actions.OpenShop(shopName, customTextKey)
 		{
-			if (firstButton)
+			public override bool Condition() => base.Condition() && ModContent.GetInstance<FishermanNPCConfigServer>().SellBait;
+		}
+		public class FishShop(string shopName, string customTextKey) : NPCInteractions.Actions.OpenShop(shopName, customTextKey)
+		{
+			public override bool Condition() => base.Condition() && ModContent.GetInstance<FishermanNPCConfigServer>().SellFish;
+		}
+		public class FishingRodsShop(string shopName, string customTextKey) : NPCInteractions.Actions.OpenShop(shopName, customTextKey)
+		{
+			public override bool Condition() => base.Condition() && ModContent.GetInstance<FishermanNPCConfigServer>().SellFishingRods;
+		}
+		public class ExtraItemsShop(string shopName, string customTextKey) : NPCInteractions.Actions.OpenShop(shopName, customTextKey)
+		{
+			public override bool Condition() => base.Condition() && ModContent.GetInstance<FishermanNPCConfigServer>().SellExtraItems;
+		}
+		public class NoShopEnabled : NPCInteraction
+		{
+			public override bool Condition()
 			{
-				shop = NPCHelper.StatusShopCycle() switch
-				{
-					1 => FishermanShops.shop1Bait,
-					2 => FishermanShops.shop2Fish,
-					3 => FishermanShops.shop3Rods,
-					4 => FishermanShops.shop4Extra,
-					_ => ""
-				};
+				return TalkNPCType == ModContent.NPCType<Fisherman>() &&
+					!ModContent.GetInstance<FishermanNPCConfigServer>().SellBait &&
+					!ModContent.GetInstance<FishermanNPCConfigServer>().SellFish &&
+					!ModContent.GetInstance<FishermanNPCConfigServer>().SellFishingRods &&
+					!ModContent.GetInstance<FishermanNPCConfigServer>().SellExtraItems;
 			}
-			if (!firstButton)
+			public override string GetText() => Language.GetTextValue($"Mods.FishermanNPC.UI.Fisherman.NoShop");
+			public override void Interact()
 			{
-				// shop = false;
-				NPCHelper.IncrementShopCycle();
+				Main.npcChatText = Language.GetTextValue($"Mods.FishermanNPC.NPCs.Fisherman.NPCDialog.SellNothing");
 			}
 		}
 
@@ -595,7 +619,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 			projType = ModContent.ProjectileType<HarpoonSpear>();
 			attackDelay = 1;
 		}
-		
+
 		public override void TownNPCAttackProjSpeed(ref float multiplier, ref float gravityCorrection, ref float randomOffset)
 		{
 			multiplier = 16f;
@@ -609,4 +633,63 @@ namespace FishermanNPC.NPCs.TownNPCs
 			horizontalHoldoutOffset = -23;
 		}
 	}
+
+	/*
+	public class FishermanProfile : ITownNPCProfile
+	{
+		private string Namespace => GetType().Namespace.Replace('.', '/');
+		private string NPCName => (GetType().Name.Split("Profile")[0]).Replace('.', '/');
+		private string Path => (Namespace + "/" + NPCName);
+
+		public int RollVariation() => 0;
+
+		public string GetNameForVariant(NPC npc)
+		{
+			return npc.townNpcVariationIndex switch
+			{
+				0 => Fisherman.FishermanMaleNames[WorldGen.genRand.Next(Fisherman.FishermanMaleNames.Count)],
+				1 => Fisherman.FishermanFemaleNames[WorldGen.genRand.Next(Fisherman.FishermanFemaleNames.Count)],
+				_ => Fisherman.FishermanMaleNames[WorldGen.genRand.Next(Fisherman.FishermanMaleNames.Count)]
+			};
+		}
+
+		private Asset<Texture2D> shimmered;
+		private Asset<Texture2D> shimmeredParty;
+		private Asset<Texture2D> normal;
+		private Asset<Texture2D> normalParty;
+
+		public Asset<Texture2D> GetTextureNPCShouldUse(NPC npc)
+		{
+			if (npc.IsABestiaryIconDummy)
+			{
+				return normal ??= ModContent.Request<Texture2D>(Path);
+			}
+			if (npc.IsShimmerVariant)
+			{
+				if (npc.altTexture == 1)
+				{
+					return shimmeredParty ??= ModContent.Request<Texture2D>(Namespace + "/Shimmered/" + NPCName + "_Alt");
+				}
+				return shimmered ??= ModContent.Request<Texture2D>(Namespace + "/Shimmered/" + NPCName);
+			}
+			else
+			{
+				if (npc.altTexture == 1)
+				{
+					return normalParty ??= ModContent.Request<Texture2D>(Path + "_Alt");
+				}
+				return normal ??= ModContent.Request<Texture2D>(Path);
+			}
+		}
+
+		public int GetHeadTextureIndex(NPC npc)
+		{
+			if (npc.IsShimmerVariant)
+			{
+				return Fisherman.ShimmerHeadIndex;
+			}
+			return ModContent.GetModHeadSlot(Path + "_Head");
+		}
+	}
+	*/
 }

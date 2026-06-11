@@ -1,15 +1,9 @@
 using System;
-using Microsoft.Xna.Framework;
-using System.Collections.Generic;
-using System.IO;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
-using Terraria.Chat;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
-using FishermanNPC.NPCs.TownNPCs;
 using Terraria.Localization;
-using System.Linq;
 
 namespace FishermanNPC.NPCs
 {
@@ -82,6 +76,21 @@ namespace FishermanNPC.NPCs
 		}
 
 		/// <summary>
+		/// Checks if Happiness Listing mod has the automatic happiness info box enabled. If so, returns false.
+		/// </summary>
+		public static bool ShouldAddHappinessInfoBox()
+		{
+			if (ModLoader.TryGetMod("HappinessListing", out Mod happinessListing))
+			{
+				if ((string)happinessListing.Call("BestiaryFlavorTextEntryToString") != "None")
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+
+		/// <summary>
 		/// Gets if the player has unlocked the Otherworldly music. Doesn't actually check for the player, but the shop runs client side so it doesn't matter.
 		/// </summary>
 		/// <returns>bool</returns>
@@ -89,7 +98,7 @@ namespace FishermanNPC.NPCs
 		{
 			return Main.Configuration.Get("UnlockMusicSwap", false);
 		}
-
+		[Obsolete]
 		private static int shopCycler = 1;
 		// 1 = Bait
 		// 2 = Fish
@@ -99,6 +108,7 @@ namespace FishermanNPC.NPCs
 		/// <summary>
 		/// Sets the shopCycler int.
 		/// </summary>
+		[Obsolete]
 		public static void SetShopCycle(int type)
 		{
 			shopCycler = type;
@@ -108,6 +118,7 @@ namespace FishermanNPC.NPCs
 		/// Increments the shopCycler int. If it exceeds 4 (>= 5), it will be set to 1 again.
 		/// Will not select the shop if the config for that shop is disabled.
 		/// </summary>
+		[Obsolete]
 		public static void IncrementShopCycle()
 		{
 			bool sellBait = ModContent.GetInstance<FishermanNPCConfigServer>().SellBait;
@@ -146,6 +157,7 @@ namespace FishermanNPC.NPCs
 		/// <summary>
 		/// Gets the current shop selected.
 		/// </summary>
+		[Obsolete]
 		public static int StatusShopCycle()
 		{
 			return shopCycler;
@@ -282,6 +294,15 @@ namespace FishermanNPC.NPCs
 				}
 			}
 			return counter;
+		}
+
+		public static bool PartyPortraitCondition()
+		{
+			int talkNPC = Main.LocalPlayer.talkNPC;
+			if (talkNPC < 0 || talkNPC >= Main.maxNPCs)
+				return false;
+
+			return Main.npc[talkNPC].altTexture == 1;
 		}
 	}
 

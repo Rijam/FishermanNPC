@@ -48,15 +48,15 @@ namespace FishermanNPC.Tiles
 				 
 				if (Main.rand.Next(4) <= 2) //75% chance: 0, 1, 2, but not 3
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.Silk, Main.rand.Next(3, 8));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.Silk, Main.rand.Next(3, 8));
 				}
 				else if (Main.rand.NextBool(2)) //50% chance after the 75% (25%) chance
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.Leather, Main.rand.Next(5, 13));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.Leather, Main.rand.Next(5, 13));
 				}
 				else
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.GreenThread, Main.rand.Next(6, 10));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.GreenThread, Main.rand.Next(6, 10));
 				}
 			}
 			if ((player.HeldItem.type == ItemID.FishingSeaweed && player.HasItem(ItemID.FishingSeaweed)) || Main.mouseItem.type == ItemID.FishingSeaweed)
@@ -74,23 +74,23 @@ namespace FishermanNPC.Tiles
 
 				if (Main.rand.NextBool(2)) //50% chance
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.Acorn, Main.rand.Next(5, 8));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.Acorn, Main.rand.Next(5, 8));
 				}
 				else if (Main.rand.NextBool(2)) //50% chance after the 50% chance
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.DaybloomSeeds, Main.rand.Next(5, 10));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.DaybloomSeeds, Main.rand.Next(5, 10));
 				}
 				else if (Main.rand.NextBool(2)) //50% chance after
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.BlinkrootSeeds, Main.rand.Next(5, 10));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.BlinkrootSeeds, Main.rand.Next(5, 10));
 				}
 				else if (Main.rand.NextBool(2)) //50% chance after
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.ShiverthornSeeds, Main.rand.Next(5, 10));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.ShiverthornSeeds, Main.rand.Next(5, 10));
 				}
 				else
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.WaterleafSeeds, Main.rand.Next(5, 10));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.WaterleafSeeds, Main.rand.Next(5, 10));
 				}
 			}
 			if ((player.HeldItem.type == ItemID.TinCan && player.HasItem(ItemID.TinCan)) || Main.mouseItem.type == ItemID.TinCan)
@@ -108,15 +108,15 @@ namespace FishermanNPC.Tiles
 
 				if (Main.rand.NextBool(2)) //50% chance
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.TinOre, Main.rand.Next(8, 16));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.TinOre, Main.rand.Next(8, 16));
 				}
 				else if (Main.rand.NextBool(2)) //50% chance after the 50% chance
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.CopperOre, Main.rand.Next(8, 16));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.CopperOre, Main.rand.Next(8, 16));
 				}
 				else
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.Bottle, Main.rand.Next(4, 8));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.Bottle, Main.rand.Next(4, 8));
 				}
 			}
 			if ((player.HeldItem.type == ItemID.Coal && player.HasItem(ItemID.Coal)) || Main.mouseItem.type == ItemID.Coal)
@@ -134,15 +134,15 @@ namespace FishermanNPC.Tiles
 
 				if (Main.rand.Next(4) <= 2) //75% chance
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.StoneBlock, Main.rand.Next(10, 30));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.StoneBlock, Main.rand.Next(10, 30));
 				}
 				else if (Main.rand.NextBool(2)) //50% chance after the 75% (25%) chance
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.Hook, Main.rand.Next(1, 5));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.Hook, Main.rand.Next(1, 5));
 				}
 				else
 				{
-					player.QuickSpawnItemDirect(player.GetSource_TileInteraction(i, j), ItemID.Geode, Main.rand.Next(1, 5));
+					player.QuickSpawnItem(player.GetSource_TileInteraction(i, j), ItemID.Geode, Main.rand.Next(1, 5));
 				}
 			}
 

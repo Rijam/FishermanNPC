@@ -134,7 +134,7 @@ namespace FishermanNPC
 					Logger.Warn($"Function \"{function}\" has been removed by FishermanNPC. Please use \"AddToShop\"");
 					return false;
 				case "GetCondition":
-					CheckArgsLength(2, new string[] { args[0].ToString(), args[1].ToString() });
+					CheckArgsLength(2, [args[0].ToString(), args[1].ToString()]);
 					return args[1].ToString() switch
 					{
 						"SellModdedItems" => ShopConditions.SellModdedItems,
@@ -157,22 +157,22 @@ namespace FishermanNPC
 					switch (args[1].ToString())
 					{
 						case "DefaultPrice":
-							CheckArgsLength(5, new string[] { args[0].ToString(), args[1].ToString(), args[2].ToString(), args[3].ToString(), args[4].ToString() });
+							CheckArgsLength(5, [args[0].ToString(), args[1].ToString(), args[2].ToString(), args[3].ToString(), args[4].ToString()]);
 							// string shop, int item, List<Condition> condition
 							return FishermanShops.SetShopItem(args[2].ToString(), (int)args[3], (List<Condition>)args[4]);
 						case "CustomPrice":
-							CheckArgsLength(6, new string[] { args[0].ToString(), args[1].ToString(), args[2].ToString(), args[3].ToString(), args[4].ToString(), args[5].ToString() });
+							CheckArgsLength(6, [args[0].ToString(), args[1].ToString(), args[2].ToString(), args[3].ToString(), args[4].ToString(), args[5].ToString()]);
 							// string shop, int item, List<Condition> condition, int customPrice
 							return FishermanShops.SetShopItem(args[2].ToString(), (int)args[3], (List<Condition>)args[4], (int)args[5]);
 						case "WithMulti":
-							CheckArgsLength(6, new string[] { args[0].ToString(), args[1].ToString(), args[2].ToString(), args[3].ToString(), args[4].ToString(), args[5].ToString() });
+							CheckArgsLength(6, [args[0].ToString(), args[1].ToString(), args[2].ToString(), args[3].ToString(), args[4].ToString(), args[5].ToString()]);
 							// string shop, int item, List<Condition> condition, float priceMulti
 							return FishermanShops.SetShopItem(args[2].ToString(), (int)args[3], (List<Condition>)args[4], (float)args[5]);
 						default:
 							throw new ArgumentException($"Argument \"{args[1]}\" of Function \"{function}\" is not defined by Fisherman NPC");
 					}
 				case "DisableInternalCrossModSupport":
-					CheckArgsLength(2, new string[] { args[0].ToString(), args[1].ToString() });
+					CheckArgsLength(2, [args[0].ToString(), args[1].ToString()]);
 					Logger.DebugFormat("Internal cross mod support for {0} has been disabled.", args[1].ToString());
 					return args[1].ToString() switch
 					{

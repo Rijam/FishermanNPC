@@ -25,7 +25,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 				case NPCID.BestiaryGirl: //Zoologist
 					if (Main.rand.NextBool(6) && fishermanCount > 0)
 					{
-						if (Main.bloodMoon || Main.moonPhase == 0)
+						if (NPC.ShouldBestiaryGirlBeLycantrope())
 						{
 							chat = Language.GetTextValue(NPCHelper.DialogPath("Zoologist") + "ExtraChatTransformed", Main.npc[fisherman].FullName);
 						}

@@ -82,7 +82,7 @@ Mods: {
 					Tooltip:
 						'''
 						This option toggles if the Fisherman will sell items from other mods,
-						if he will have cross mod dialog, and cross mod happiness.
+						if they will have cross mod dialog, and cross mod happiness.
 						  When On: The Fisherman will sell cross mod items.
 						  When Off: The Fisherman WILL NOT sell cross mod items.
 						    Turn Off to remove cross mod items from the shops and dialog.
@@ -167,8 +167,7 @@ Mods: {
 				DownedDoG: After defeating Devourer of Gods
 			}
 
-			Thorium.DownedForgottenOne: After defeating Forgotten One
-			ThoriumMod.DownedForgottenOne: Mods.FishermanNPC.Conditions.ThoriumMod.DownedForgottenOne
+			ThoriumMod.DownedForgottenOne: After defeating Forgotten One
 			CrossModError: There was an error with this cross mod item!
 		}
 
@@ -183,16 +182,28 @@ Mods: {
 					FarFromHome: Man overboard! I am too far from my home!
 					DislikeCrowded: I would prefer some more personal space.
 					HateCrowded: Fishing is supposed to be relaxing, but I can't focus with everyone around here!
-					LikeBiome: There are plenty of fish to catch in {BiomeName}.
 					LoveBiome: I love {BiomeName}, it's the best place to do some fishin'!
+					LikeBiome: There are plenty of fish to catch in {BiomeName}.
 					DislikeBiome: The lack of water in {BiomeName} makes fishin' harder than it should be.
 					HateBiome: Davy Jones, {BiomeName} is not a safe place!
+					LoveNPC: I love being around {NPCName}!
 					LikeNPC: I view {NPCName} as one of me crew members. They're a trustworthy person.
 					LikeNPC_Princess: "{NPCName} has offered to get me a fancy new vessel. How kind of her!"
-					LoveNPC: No I'm not {NPCName}'s father, but I'll gladly watch over him!
 					DislikeNPC: I don't like being around {NPCName}. They are not the kind of person I associate myself with.
 					HateNPC: I hate {NPCName}. They insult me and my trade.
 					Princess_LovesNPC: "{NPCName} catches all sorts of tasty fish for the town!"
+					# Specific
+					LoveNPC_Angler: No I'm not {NPCName}'s father, but I'll gladly watch over him!
+					LikeNPC_Truffle: I becames friends with {NPCName} so that I could take some of those glowing mushrooms.
+					LikeNPC_Mechanic: "{NPCName} the Mechanic is always here to help me when me ship needs repairs."
+					Dislike_Pirate: I wouldn't trust {NPCName} the Pirate. I've had my fair share of run-ins with pirates.
+					Dislike_Nurse: I dislike {NPCName} the Nurse. She always bugs me for check-ups that I don't need.
+					# Other NPC's dialogue
+					Angler_LovesNPC: Yeah? What about {NPCName}? They're alright I guess. Back to work with you!
+					Truffle_LikesNPC: "{NPCName} is nice to me. They doesn't seem to want to eat me."
+					BestiaryGirl_DislikesNPC: I keep telling {NPCName} the dangers of over-fishing and they just shrugs me off! What nerve!
+					Transformed.BestiaryGirl_DislikesNPC: "{NPCName} DESTROY environment!"
+					Pirate_DislikesNPC: Arr, that {NPCName} is the type to steal me crew's waters and then get me crew into trouble with the authorities.
 				}
 
 				NPCDialog: {
@@ -265,13 +276,14 @@ Mods: {
 
 			Zoologist: {
 				NPCDialog: {
-					ExtraChat: I keep telling {0} the dangers of over-fishing and he just shrugs me off! What nerve!
+					ExtraChat: I keep telling {0} the dangers of over-fishing and they just shrugs me off! What nerve!
 					ExtraChatTransformed: "{0} DESTROY environment!"
 				}
 			}
 
-			Angler.NPCDialog.ExtraChat: Yeah? What about {0}? He's alright I guess. Back to work with you!
-			Truffle.NPCDialog.ExtraChat: "{0} is nice to me. He doesn't seem to want to eat me."
+			Pirate.NPCDialog.ExtraChat: Arr, that {0} the Fisherman is the type to steal me crew's waters and then get me crew into trouble with the authorities. Do not trust such a man.
+			Angler.NPCDialog.ExtraChat: Yeah? What about {0}? They're alright I guess. Back to work with you!
+			Truffle.NPCDialog.ExtraChat: "{0} is nice to me. They doesn't seem to want to eat me."
 			Princess.NPCDialog.ExtraChat: "{0} catches all sorts of tasty fish for the town!"
 			MealwormCritter.DisplayName: Mealworm
 			RedWormCritter.DisplayName: Red Worm
@@ -279,7 +291,7 @@ Mods: {
 
 		Bestiary: {
 			Description: {
-				Fisherman: A commercial fisherman from abroad, the Fisherman is skilled in his profession. He will sell you many fishing related items.
+				Fisherman: A commercial fisherman from abroad, the Fisherman is skilled in his profession. They will sell you many fishing related items.
 				MealwormCritter: Despite its name, Mealworms are not actually worms. They are instead the larval stage of a beetle.
 				RedWormCritter: Related to regular worms, this big juicy red wriggler makes great fishing bait.
 			}
@@ -401,5 +413,3 @@ Mods: {
 		}
 	}
 }
-
-TownNPCMood_Princess.LoveNPC_FishermanNPC/Fisherman: "{NPCName} catches all sorts of tasty fish for the town!"
