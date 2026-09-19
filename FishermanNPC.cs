@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace FishermanNPC

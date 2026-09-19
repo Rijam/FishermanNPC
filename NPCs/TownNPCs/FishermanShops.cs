@@ -251,7 +251,7 @@ namespace FishermanNPC.NPCs.TownNPCs
 			shop.Add(ItemID.CrimsonTigerfish, ShopConditions.DownedBocOrEoWCrimsonOrHardmode);
 			shop.Add(ItemID.Damselfish, Condition.InSpace);
 			shop.Add(ItemID.DoubleCod, ShopConditions.InJungleOrHardmode);
-			shop.Add(ItemID.Ebonkoi, ShopConditions.DownedBocOrEoWCrimsonOrHardmode);
+			shop.Add(ItemID.Ebonkoi, ShopConditions.DownedBocOrEoWCorruptionOrHardmode);
 			shop.Add(ItemID.FlarefinKoi, ShopConditions.InUnderworldOrHardmode);
 			shop.Add(ItemID.Flounder, Condition.InDesert);
 			shop.Add(ItemID.FrostMinnow, Condition.InSnow);

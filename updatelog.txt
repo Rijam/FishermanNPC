@@ -200,5 +200,6 @@
 	* Updated how the custom shops work. Now other mods can add the same item more than once without any issues.
 
 0.3.0 - 1.4.5 Update (? ?, ?)
-	* Added portraits
+	* Added portraits.
 	* The name of the Fisherman now switches to feminine names when shimmered.
+	* Fixed Ebonkoi being sold in Crimson worlds instead of Corruption worlds in Pre-Hardmode.
